@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Civic Plus | Better Cities Together</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="brand" href="#">
+        <span class="brand-icon">C+</span>
+        Civic Plus
+    </a>
+
+    <nav>
+        <a href="#how">How it works</a>
+        <a href="#dashboard">Dashboard</a>
+
+        <button class="btn btn-outline" id="navLogin" onclick="openAuth()">
+             Login
+        </button>
+
+        <div class="nav-user hidden" id="navUser">
+
+    <button class="user-avatar" id="userInitial"
+            type="button" title="View profile">
+        U
+    </button>
+
+    <div class="user-dropdown hidden" id="userDropdown">
+        <h3 id="profileName">User Name</h3>
+        <p id="profileEmail">user@email.com</p>
+        <span id="profileRole" class="profile-role">Citizen</span>
+    </div>
+
+    <button class="btn btn-primary" id="navLogout"
+            onclick="logout()">
+        Logout
+    </button>
+
+</div>
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                YOUR VOICE. YOUR NEIGHBOURHOOD.
+            </span>
+
+            <h1>
+                Small reports.<br>
+                <span>Big change.</span>
+            </h1>
+
+            <p>
+                Report potholes, garbage, drainage problems and other
+                civic issues in your neighbourhood. Track complaints
+                and help improve your city.
+            </p>
+
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="openReport()">
+                    Report an issue ↗
+                </button>
+
+                <a class="btn btn-light" href="#how">
+                    See how it works ↓
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="pulse-card">
+
+            <span class="eyebrow">NEIGHBOURHOOD PULSE</span>
+
+            <div class="stats-grid">
+
+                <div>
+                    <strong id="totalCount">0</strong>
+                    <span>Issues spotted</span>
+                </div>
+
+                <div>
+                    <strong id="resolvedCount">0</strong>
+                    <span>Resolved</span>
+                </div>
+
+                <div>
+                    <strong id="progressCount">0</strong>
+                    <span>In progress</span>
+                </div>
+
+            </div>
+
+            <div class="pulse-feature">
+                <span>📍</span>
+                <div>
+                    <b>Pinpoint problems</b>
+                    <small>GPS and manual location</small>
+                </div>
+            </div>
+
+            <div class="pulse-feature">
+                <span>✦</span>
+                <div>
+                    <b>Smart reporting</b>
+                    <small>AI-based classification</small>
+                </div>
+            </div>
+
+            <div class="pulse-feature">
+                <span>↗</span>
+                <div>
+                    <b>Track progress</b>
+                    <small>Live complaint status</small>
+                </div>
+            </div>
+
+            <div class="pulse-feature">
+                <span>♡</span>
+                <div>
+                    <b>Better community</b>
+                    <small>Every report matters</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section" id="how">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">
+                FROM REPORT TO RESOLUTION
+            </span>
+
+            <h2>Making change is this simple.</h2>
+
+        </div>
+
+        <div class="steps-grid">
+
+            <article class="step-card">
+                <span class="step-number">01</span>
+                <div class="step-icon">📸</div>
+                <h3>Spot and report</h3>
+                <p>Describe the issue and upload a photo.</p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-number">02</span>
+                <div class="step-icon">✦</div>
+                <h3>AI organises it</h3>
+                <p>AI classifies complaints and checks for possible duplicates.</p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-number">03</span>
+                <div class="step-icon">🛠</div>
+                <h3>Teams take action</h3>
+                <p>Admins verify reports and update their status.</p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-number">04</span>
+                <div class="step-icon">✓</div>
+                <h3>Track the change</h3>
+                <p>Follow complaints until they are resolved.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+
+    <section class="section dashboard-section" id="dashboard">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">YOUR COMMUNITY</span>
+
+            <h2>Your Civic Dashboard</h2>
+
+
+        </div>
+
+
+        <!-- SIGNED OUT -->
+
+        <div id="signedOutPanel" class="empty-panel">
+
+            <div class="empty-icon">🏡</div>
+
+            <h3>Your community starts with you.</h3>
+
+            <p>
+                Login or create an account to report issues
+                and track complaints.
+            </p>
+
+            <button class="btn btn-primary" onclick="openAuth()">
+                Login
+            </button>
+
+        </div>
+
+
+        <!-- CITIZEN DASHBOARD -->
+
+        <div id="citizenPanel" class="hidden">
+
+            <div class="welcome-row">
+
+                <div>
+                    <span class="eyebrow">WELCOME BACK</span>
+                    <h3 id="welcomeName">Citizen</h3>
+                </div>
+
+                <button class="btn btn-primary" onclick="openReport()">
+                    + Report an issue
+                </button>
+
+            </div>
+
+
+            <div class="trust-card">
+
+                <div>
+                    <span class="eyebrow">CITIZEN TRUST SCORE</span>
+
+                    <h2 id="trustScore">50/100</h2>
+
+                    <p>
+                        Based on the status of your submitted reports.
+                    </p>
+                </div>
+
+                <div class="trust-meter">
+                    <div id="trustFill"></div>
+                </div>
+
+            </div>
+
+
+            <h3 class="list-title">Your reports by category</h3>
+
+            <div id="citizenReports" class="reports-list"></div>
+
+        </div>
+
+
+        <!-- ADMIN DASHBOARD -->
+
+        <div id="adminPanel" class="hidden">
+
+            <div class="welcome-row">
+
+                <div>
+                    <span class="eyebrow">ADMIN CONTROL ROOM</span>
+                    <h3>All community reports</h3>
+                </div>
+
+            </div>
+
+            <div id="adminReports" class="reports-list"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING SECTION -->
+
+    <section class="closing-cta">
+
+        <span class="eyebrow">
+            A BETTER CITY STARTS WITH US
+        </span>
+
+        <h2>See it. Report it. Improve it.</h2>
+
+        <p>Your observation can make a difference.</p>
+
+        <button class="btn btn-white" onclick="openReport()">
+            Make a report ↗
+        </button>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <a class="brand" href="#">
+        <span class="brand-icon">C+</span>
+        Civic Plus
+    </a>
+
+    <span>Built for communities that care. © 2026 Civic Plus</span>
+
+</footer>
+
+
+<!-- AUTHENTICATION MODAL -->
+
+<div class="modal hidden" id="authModal">
+
+    <div class="modal-card">
+
+        <button class="close-btn" onclick="closeModal('authModal')">
+            ×
+        </button>
+
+        <span class="eyebrow">CITIZEN ACCESS</span>
+
+        <h2 id="authTitle">Welcome to Civic Plus</h2>
+
+        <p id="authSubtitle">Login to your citizen account.</p>
+
+
+        <form id="authForm">
+
+            <div class="field hidden" id="nameField">
+
+                <label for="authName">Full Name</label>
+
+                <input
+                    id="authName"
+                    type="text"
+                    placeholder="Enter your full name"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="authEmail">Email Address</label>
+
+                <input
+                    id="authEmail"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="authPassword">Password</label>
+
+                <input
+                    id="authPassword"
+                    type="password"
+                    required
+                    minlength="8"
+                    placeholder="At least 8 characters"
+                >
+
+            </div>
+
+
+            <button class="btn btn-primary full-width" id="authSubmit" type="submit">
+                Login
+            </button>
+
+        </form>
+
+
+        <p class="switch-auth" id="authSwitch">
+            New citizen?
+            <button type="button" onclick="toggleAuthMode()">
+                Create account
+            </button>
+        </p>
+
+        <p class="form-message" id="authMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- REPORT ISSUE MODAL -->
+
+<div class="modal hidden" id="reportModal">
+
+    <div class="modal-card modal-wide">
+
+        <button class="close-btn" onclick="closeModal('reportModal')">
+            ×
+        </button>
+
+        <span class="eyebrow">HELP YOUR COMMUNITY</span>
+
+        <h2>Report a civic issue</h2>
+
+        <p>Provide details about the issue.</p>
+
+
+        <form id="reportForm">
+
+            <div class="field">
+
+                <label for="issueTitle">Issue Title</label>
+
+                <input
+                    id="issueTitle"
+                    name="title"
+                    required
+                    maxlength="120"
+                    placeholder="e.g. Large pothole near the bus stop"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="issueCategory">Category</label>
+
+                <select id="issueCategory" name="category">
+
+                    <option value="Auto detect">Auto detect with AI</option>
+                    <option value="Pothole">Pothole</option>
+                    <option value="Garbage">Garbage</option>
+                    <option value="Drainage">Drainage</option>
+                    <option value="Streetlight">Streetlight</option>
+                    <option value="Water Supply">Water Supply</option>
+                    <option value="Road Damage">Road Damage</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="issueDescription">Description</label>
+
+                <textarea
+                    id="issueDescription"
+                    name="description"
+                    required
+                    rows="4"
+                    placeholder="Describe the issue and its exact location..."
+                ></textarea>
+
+            </div>
+
+
+            <!-- AI CLASSIFICATION -->
+
+            <div class="ai-result" id="aiResult">
+
+                <div class="ai-result-heading">
+                    ✦ AI Issue Classification
+                </div>
+
+                <p id="aiCategory">
+                    Enter your issue details to get an AI prediction.
+                </p>
+
+                <button
+                    type="button"
+                    class="btn btn-outline"
+                    id="classifyButton"
+                    onclick="classifyIssue()"
+                >
+                    Classify with AI
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    id="useAI"
+                    onclick="useAICategory()"
+                    disabled
+                >
+                    Use predicted category
+                </button>
+
+            </div>
+
+
+            <!-- IMAGE UPLOAD -->
+
+            <div class="field">
+
+                <label for="issueImage">Upload Image (optional)</label>
+
+                <input
+                    id="issueImage"
+                    name="image"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+                <small>PNG, JPG or WEBP. Maximum 5 MB.</small>
+
+            </div>
+
+
+            <!-- LOCATION OPTIONS -->
+
+            <div class="field">
+
+                <label>📍 Issue Location</label>
+
+                <div class="location-options">
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="gpsOption"
+                        onclick="selectLocationMode('gps')"
+                    >
+                        📍 Get GPS Location
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="manualOption"
+                        onclick="selectLocationMode('manual')"
+                    >
+                        ✏️ Enter Manually
+                    </button>
+
+                </div>
+
+
+                <!-- GPS LOCATION -->
+
+                <div id="gpsLocationBox" class="location-box">
+
+                    <p id="gpsStatus">Location not added</p>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        onclick="getGPS()"
+                    >
+                        Get My Current Location
+                    </button>
+
+                </div>
+
+
+                <!-- MANUAL LOCATION -->
+
+                <div id="manualLocationBox" class="location-box hidden">
+
+                    <label for="manualLocation">
+                        Enter area, street, landmark or address
+                    </label>
+
+                    <textarea
+                        id="manualLocation"
+                        name="manual_location"
+                        rows="3"
+                        maxlength="250"
+                        placeholder="Example: Near ABC College, MG Road, Bengaluru"
+                    ></textarea>
+
+                </div>
+
+
+                <input type="hidden" id="latitude" name="latitude">
+
+                <input type="hidden" id="longitude" name="longitude">
+
+                <input type="hidden" id="locationMode" name="location_mode">
+
+            </div>
+
+
+            <p class="form-hint">
+                ✦ AI will suggest a category and check for possible duplicates.
+            </p>
+
+
+            <button class="btn btn-primary full-width" type="submit">
+                Submit Report ↗
+            </button>
+
+
+            <p class="form-message" id="reportMessage"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div class="toast hidden" id="toast"></div>
+
+
+<script src="{{ url_for('static', filename='app.js', v=2) }}"></script>
+
+</body>
+</html>
